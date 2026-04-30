@@ -1,0 +1,348 @@
+/* ─────────────────────────────────────────────────────────────
+   Graphio Design System — core tokens
+   Values derived from the Graphio Core Design Figma file
+   (primary magenta/plum, neutral-heavy greys, Pretendard type).
+   ───────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Thin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-ExtraLight.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-ExtraBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Black.woff2") format("woff2");
+}
+
+:root {
+  /* ── Type families ────────────────────────────────────────── */
+  --font-sans: "Pretendard", "Pretendard Variable", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  --font-display: "Pretendard", "Pretendard Variable", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, Menlo, "Liberation Mono", monospace;
+
+  /* ── Neutral ramp (foundation) ───────────────────────────── */
+  --neutral-900: #000000;
+  --neutral-800: #373e46; /* rgb(55,62,70)   — primary body copy    */
+  --neutral-700: #4e545c; /* rgb(78,84,92)   — high-contrast text   */
+  --neutral-600: #606974; /* rgb(96,105,116) — secondary text       */
+  --neutral-500: #98a2b3; /* rgb(152,162,179)— muted / placeholder  */
+  --neutral-400: #dbe0e8; /* rgb(219,224,232)— divider / input border */
+  --neutral-300: #f4f6f9; /* rgb(244,246,249)— surface subtle       */
+  --neutral-200: #f7f9fa; /* rgb(247,249,250)— surface app bg       */
+  --neutral-100: #fcfcfd; /* rgb(252,252,253)— surface elevated     */
+  --neutral-0: #ffffff;
+
+  /* ── Primary (brand magenta / plum) ───────────────────────── */
+  --primary-900: #932f89; /* brand, cover background, wordmark     */
+  --primary-700: #b349a8; /* rgb(196,107,187) filled button default */
+  --primary-500: #c46bbb; /* rgb(223,166,218) hover tint            */
+  --primary-300: #dfa6da; /* light mauve tint                       */
+  --primary-100: #fff5fe; /* rgb(255,245,254) bg tint, subtle       */
+
+  /* ── Secondary (deep teal) ────────────────────────────────── */
+  --secondary-900: #733e98;
+  --secondary-700: #8954b0;
+  --secondary-500: #9f6bc4;
+  --secondary-300: #c19add;
+  --secondary-100: #faf4ff; /* rgb(232,246,242) success bg hint    */
+
+  /* ── Info (blue) ──────────────────────────────────────────── */
+  --info-900: #074ba0;
+  --info-700: #1565d8;
+  --info-500: #3b82f6;
+  --info-300: #93c5fd;
+  --info-100: #ebf1ff;
+
+  /* ── Success (emerald) ────────────────────────────────────── */
+  --success-900: #0c573e;
+  --success-700: #0f8a54;
+  --success-500: #2aae72;
+  --success-300: #6ee7b7;
+  --success-100: #e8f6f2;
+
+  /* ── Warning (amber/orange) ───────────────────────────────── */
+  --warning-900: #b54708;
+  --warning-700: #dc6803;
+  --warning-500: #f79009;
+  --warning-300: #fde68a;
+  --warning-100: #fff6ea;
+
+  /* ── Error (coral) ────────────────────────────────────────── */
+  --error-900: #b8310f;
+  --error-700: #c63f1c; /* rgb(226,75,37)  */
+  --error-500: #e24b25; /* rgb(254,63,130) pink accent */
+  --error-300: #ffa690; /* rgb(255,166,144) */
+  --error-100: #ffebe6;
+
+  /* ── Semantic aliases (use these in components) ───────────── */
+  --fg-1: var(--neutral-800); /* headlines, primary copy   */
+  --fg-2: var(--neutral-700); /* body copy                 */
+  --fg-3: var(--neutral-600); /* secondary / caption       */
+  --fg-muted: var(--neutral-500);
+  --fg-disabled: var(--neutral-400);
+  --fg-on-brand: var(--neutral-0);
+  --fg-link: var(--primary-700);
+
+  --bg-app: var(--neutral-100);
+  --bg-surface: var(--neutral-0);
+  --bg-elevated: var(--neutral-0);
+  --bg-subtle: var(--neutral-100);
+  --bg-hover: var(--neutral-200);
+  --bg-inverse: var(--neutral-600);
+  --bg-brand: var(--primary-700);
+  --bg-brand-hover: var(--primary-900);
+  --bg-brand-subtle: var(--primary-100);
+
+  --border-subtle: var(--neutral-200);
+  --border-default: var(--neutral-300);
+  --border-strong: var(--neutral-500);
+  --border-brand: var(--primary-700);
+
+  /* ── Radius scale ─────────────────────────────────────────── */
+  --radius-xs: 2px;
+  --radius-sm: 4px; /* buttons, inputs, tags */
+  --radius-md: 6px;
+  --radius-lg: 8px; /* modals, larger surfaces */
+  --radius-xl: 10px; /* color swatch tiles */
+  --radius-2xl: 16px;
+  --radius-round: 50%;
+
+  /* ── Spacing scale (Figma 4/8 base) ───────────────────────── */
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 64px;
+  --space-12: 80px;
+  --space-13: 100px;
+
+  /* ── Shadow / elevation ───────────────────────────────────── */
+  /* Shadow system uses a rgba(0,0,0,0.04→0.10) stack plus the
+       signature #A2ABB5 steel accent seen on heavier layers.      */
+  --shadow-xs: 0 1px 2px 0 rgba(16, 24, 40, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(16, 24, 40, 0.1),
+    0 1px 2px 0 rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.1),
+    0 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 12px 16px -4px rgba(16, 24, 40, 0.08),
+    0 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-xl: 0 20px 24px -4px rgba(16, 24, 40, 0.08),
+    0 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --shadow-steel: 0 6px 20px 0 rgba(162, 171, 181, 0.3); /* signature A2ABB5 30% */
+  --shadow-ring-brand: 0 0 0 3px rgba(196, 107, 187, 0.24);
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entry: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+
+  /* ── Type scale (from Figma Typography page) ──────────────── */
+  /* heading-{40,32,28,24,20,18,16} + label-{15,14,13,12} + body */
+  --fs-display: 48px;
+  --lh-display: 56px;
+  --fw-display: 700;
+  --fs-h1: 40px;
+  --lh-h1: 48px;
+  --fw-h1: 700;
+  --fs-h2: 32px;
+  --lh-h2: 40px;
+  --fw-h2: 700;
+  --fs-h3: 28px;
+  --lh-h3: 36px;
+  --fw-h3: 700;
+  --fs-h4: 24px;
+  --lh-h4: 32px;
+  --fw-h4: 700;
+  --fs-h5: 20px;
+  --lh-h5: 28px;
+  --fw-h5: 700;
+  --fs-h6: 18px;
+  --lh-h6: 24px;
+  --fw-h6: 500;
+  --fs-subtitle: 16px;
+  --lh-subtitle: 24px;
+  --fw-subtitle: 500;
+  --fs-body: 14px;
+  --lh-body: 20px;
+  --fw-body: 400;
+  --fs-body-sm: 13px;
+  --lh-body-sm: 20px;
+  --fw-body-sm: 400;
+  --fs-caption: 12px;
+  --lh-caption: 18px;
+  --fw-caption: 400;
+  --fs-overline: 11px;
+  --lh-overline: 14px;
+  --fw-overline: 600;
+}
+
+/* ── Base element defaults ───────────────────────────────────── */
+html,
+body {
+  font-family: var(--font-sans);
+  color: var(--fg-1);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+.h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--fw-h1);
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+  margin: 0;
+}
+h2,
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-h2);
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+  margin: 0;
+}
+h3,
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-h3);
+  margin: 0;
+  color: var(--fg-1);
+}
+h4,
+.h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-h4);
+  margin: 0;
+  color: var(--fg-1);
+}
+h5,
+.h5 {
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--fw-h5);
+  margin: 0;
+  color: var(--fg-1);
+}
+h6,
+.h6 {
+  font-size: var(--fs-h6);
+  line-height: var(--lh-h6);
+  font-weight: var(--fw-h6);
+  margin: 0;
+  color: var(--fg-1);
+}
+
+p,
+.body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-body);
+  color: var(--fg-2);
+  margin: 0;
+}
+.caption {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--fg-3);
+}
+.overline {
+  font-size: var(--fs-overline);
+  line-height: var(--lh-overline);
+  font-weight: var(--fw-overline);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+a {
+  color: var(--fg-link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: var(--primary-100);
+  color: var(--primary-900);
+}
